@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - upath.core: preserve empty object-key segments in `.parts` for bucket-anchored cloud paths, so `with_segments(*path.parts)` roundtrips correctly (#498, #627)
 - upath.core: normalize the first segment in `.resolve()` for unanchored paths such as GitHub and WebDAV, instead of skipping `..`/`.` (#607)
 - upath.implementations.http: preserve the trailing slash when `.resolve()` ends in `..`, so the result remains a directory URL (#606)
+- upath.core: convert WebHDFS access and modification times from milliseconds to seconds in `stat()`, as POSIX expects (#632)
 
 ## [0.3.11] - 2026-11-24
 
