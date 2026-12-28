@@ -71,9 +71,6 @@ KNOWN_ISSUES = {
         " on root_marker='' filesystems (github, webdav, hf)"
     ),
     "hdfs-trailing-slash": "candidate bug: hdfs keeps trailing slashes",
-    "http-final-dotdot": (
-        "candidate bug: a final '..' drops the trailing slash on http(s) paths"
-    ),
 }
 
 
@@ -461,7 +458,6 @@ def test_cloud_empty_parts_resolve_and_chain(uri, expected):
         assert p.resolve() == UPath(expected)
 
 
-@_xfail("http-final-dotdot")
 def test_http_resolve_final_dotdot_is_a_directory():
     # RFC 3986, section 5.2.4: "/a/b/.." normalizes to "/a/"
     p = UPath("https://example.com/a/b/..")
