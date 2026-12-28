@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - upath.implementations.local: preserve the mode and timestamps in `copy(preserve_metadata=True)` of local paths on Python>=3.14 (#611, #616)
 - upath.implementations.tar: fix `iterdir()`, `walk()` and `copy()` raising `RuntimeError: generator raised StopIteration` for empty directories in tar archives (#634)
 - upath.core: raise `ValueError` in `with_name()` for the names `""` and `"."`, like pathlib, instead of returning the parent directory (#604)
+- upath._flavour: treat the leading dot in hidden filenames as part of the stem, so their suffix matches pathlib and `with_suffix()` works
 
 ## [0.3.11] - 2026-11-24
 
