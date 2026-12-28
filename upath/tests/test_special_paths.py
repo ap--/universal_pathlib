@@ -54,10 +54,6 @@ KNOWN_ISSUES = {
         "candidate bug: relative paths given with protocol= are not rooted"
         " on sftp, smb and hdfs (not absolute, str() does not roundtrip)"
     ),
-    "resolve-no-anchor-part": (
-        "candidate bug: resolve() skips the first part when .parts has no"
-        " anchor element (github, webdav) and leaves '..' in the result"
-    ),
     "parts-root-without-anchor": (
         "candidate bug: .parts[0] is '/' although .anchor is '' (zip, tar, hf)"
     ),
@@ -121,7 +117,6 @@ def _resolve(pth: UPath) -> UPath:
 
 
 NOT_ROOTED = dict.fromkeys(["sftp", "smb", "hdfs"], "relative-not-rooted")
-NO_ANCHOR_PART = dict.fromkeys(["github", "webdav"], "resolve-no-anchor-part")
 
 
 # === (a) pathlib-backed local paths ==================================
@@ -313,7 +308,7 @@ def test_single_dot_is_not_collapsed(protocol):
     assert p.name == "."
 
 
-@pytest.mark.parametrize("protocol", _params(FSSPEC, NO_ANCHOR_PART))
+@pytest.mark.parametrize("protocol", _params(FSSPEC))
 def test_resolve_normalizes_dot_segments(protocol):
     root = _root(protocol)
     for pth, expected in [
@@ -328,7 +323,7 @@ def test_resolve_normalizes_dot_segments(protocol):
         assert r == root / expected
 
 
-@pytest.mark.parametrize("protocol", _params(FSSPEC, NO_ANCHOR_PART))
+@pytest.mark.parametrize("protocol", _params(FSSPEC))
 def test_resolve_does_not_go_above_the_anchor(protocol):
     root = _root(protocol)
     assert _resolve(root / ".") == root
@@ -339,7 +334,7 @@ def test_resolve_does_not_go_above_the_anchor(protocol):
 
 @pytest.mark.parametrize(
     "protocol",
-    _params(set(ROOTED) - CWD_RELATIVE, {**NOT_ROOTED, **NO_ANCHOR_PART}),
+    _params(set(ROOTED) - CWD_RELATIVE, NOT_ROOTED),
 )
 def test_resolve_dot_is_root(protocol):
     assert _resolve(_kw(protocol, ".")) == _root(protocol)
