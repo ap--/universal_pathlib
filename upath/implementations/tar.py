@@ -85,8 +85,7 @@ class TarPath(UPath):
         return UPathStatResult.from_info(info)
 
     def iterdir(self) -> Iterator[Self]:
-        it = iter(super().iterdir())
-        p0 = next(it)
-        if p0.name != "":
-            yield p0
-        yield from it
+        for p in super().iterdir():
+            # the listing of a tar directory can contain the directory itself
+            if p.name != "":
+                yield p
